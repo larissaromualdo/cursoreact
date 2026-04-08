@@ -17,6 +17,7 @@ const handleSubmit = (e) => {
     console.log("Enviou!");
 }
 
+
   return (
     <div className="App">
       <div className="todo-header">
@@ -27,7 +28,13 @@ const handleSubmit = (e) => {
       <form onSubmit={handleSubmit}>
         <div className="form-control">
           <label htmlFor='title'>O que você vai fazer?</label>
-          <input type="text" name="title" placeholder="Título da tarefa" />
+          <input 
+          type="text" 
+          name="title" 
+          placeholder="Título da tarefa" 
+          onChange={(e) => setTitle(e.target.value)} 
+          value={title}
+          />
          </div>
         <input type="submit" value="Enviar" />
       </form>
@@ -36,8 +43,7 @@ const handleSubmit = (e) => {
       <h2>Lista de tarefas:</h2>
       {todos.length === 0 && <p>Não há tarefas!</p>}
       </div>
-    </div>
-  );
-}
-
+       </div>
+  )
+  }
 export default App;
